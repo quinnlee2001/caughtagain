@@ -1,0 +1,137 @@
+/* 〈오늘도 저승사자에게 잡혔습니다〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-20 저승탈출 사이트 첫 판).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향(공개준비 5.12): 먹빛·잿빛 관청에 바랜 담청 관복, 누런 황천 물빛과 등롱. 붉은 점(반려 도장, 관인)은 조금.
+   디테일: 관청 창살 바탕, 절 머리 앞의 붉은 관인, 상자 모서리의 작은 관인, 이용 안내 머리는 민원 서식 칸,
+   입장 화면은 번호표 기계와 반려 도장.
+   대비: 글 #ebe5d3/바탕 #16171a 14.2:1, 흐린 글 #aaa596/판 #1f2124 6.6:1·/판2 5.8:1, 등롱 #d8ad4e/바탕 8.5:1,
+   담청 #93bdb6/바탕 8.7:1, 어두운 글 #17150f/등롱 8.7:1, 도장 #b5322a/종이 #efe7d2 4.9:1, 서식 칸 #6b6455/종이 4.8:1. */
+:root{
+  --bg:#16171a; --panel:#1f2124; --panel2:#282b2f; --line:rgba(225,214,186,.14);
+  --text:#ebe5d3; --muted:#aaa596; --accent:#d8ad4e; --accent-ink:#17150f; --accent2:#93bdb6;
+  --stamp:#b5322a; --paper:#efe7d2; --paper-ink:#2a2620;
+  --font-head:"Song Myung","Nanum Myeongjo","Noto Serif KR",serif;
+  --font-label:"IBM Plex Sans KR","Noto Sans KR",sans-serif;
+  --label-case:uppercase; --label-track:.16em;
+  --radius:3px; --btn-radius:3px; --chip-radius:3px;
+  --frame:1px solid rgba(147,189,182,.28);
+  /* 관청 창살: 가는 가로·세로 살과 등롱의 누런 번짐 */
+  --bg-art:radial-gradient(ellipse at 82% -12%,rgba(216,173,78,.12),transparent 52%),
+           radial-gradient(ellipse at 8% 108%,rgba(147,189,182,.07),transparent 50%),
+           repeating-linear-gradient(0deg,rgba(225,214,186,.022) 0 1px,transparent 1px 34px),
+           repeating-linear-gradient(90deg,rgba(225,214,186,.022) 0 1px,transparent 1px 34px);
+  --head-mark:"";
+}
+.sec-head h2,.enter h2,.pm h3,.place h3,.manual>header h3,.box h3,.form h4,.stat h4{font-family:var(--font-head);font-weight:400}
+.sec-head h2{font-size:clamp(2.1rem,3.8vw,2.9rem)}
+.sec-head .idx{color:var(--accent2)}
+/* 절 머리 번호 앞의 붉은 관인 */
+.sec-head .idx::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.6rem;vertical-align:-1px;border:2px solid var(--stamp);box-shadow:inset 0 0 0 2px rgba(181,50,42,.35);border-radius:1px}
+
+/* 머리 띠 */
+.hub{background:rgba(22,23,26,.7)}
+.topbar{border-bottom:1px solid rgba(147,189,182,.22)}
+
+/* 제목: 글자 제목(제목 그림이 생기면 그림이 대신한다) */
+.hero .title,.hero .one{text-align:left}
+.hero .title{margin:.6rem 0 1rem;font-family:var(--font-head);font-weight:400;line-height:1.15;font-size:clamp(2.5rem,5.6vw,4.2rem);color:var(--text);letter-spacing:-.01em;text-wrap:balance}
+.hero .title em{font-style:normal;color:var(--accent)}
+.hero .logo[hidden]{display:none}
+.hero figcaption{background:linear-gradient(transparent,rgba(10,10,12,.85))}
+.hero figcaption b{color:var(--paper)}
+.hero figcaption span{color:#cfc8b4}
+.strip b{color:var(--accent)}
+
+/* 상자: 관청 서류. 오른쪽 위에 작은 관인 */
+.box{position:relative}
+.box.seal::after{content:"";position:absolute;top:12px;right:12px;width:14px;height:14px;border:2px solid var(--stamp);opacity:.75;border-radius:1px;box-shadow:inset 0 0 0 2px rgba(181,50,42,.3)}
+.box .k{color:var(--accent2)}
+.callout{border-left-color:var(--accent2)}
+.board{display:grid;gap:.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+.board li{background:var(--panel2);border:1px dashed var(--line);border-radius:3px;padding:.6rem .9rem}
+.board li b{color:var(--accent);font-weight:400}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+.keep>div{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:.7rem .9rem}
+.keep h4{margin:0 0 .3rem;font-family:var(--font-head);font-weight:400;font-size:1.05rem}
+.keep .lose h4{color:var(--muted)}
+.keep .stay h4{color:var(--accent2)}
+.keep ul{margin:0;padding-left:1.1rem;font-size:.93rem}
+@media (max-width:560px){.keep{grid-template-columns:1fr}}
+
+/* 세력 */
+.fac .k{color:var(--fc)}
+.fac p{margin:0}
+.fac .more{margin-top:auto;padding-top:.6rem;font-size:.82rem}
+.who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.who button{min-height:36px;padding:0 .75rem;border:1px solid var(--line);border-radius:var(--chip-radius);background:var(--panel2);cursor:pointer;font-size:.86rem}
+.who button:hover{border-color:var(--accent);color:var(--accent)}
+.place .area{color:var(--accent2)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{text-align:left;font-weight:400;width:7.5em;vertical-align:top;padding:.6rem .8rem .6rem 0;border-top:1px solid var(--line);color:var(--accent2)}
+.tbl td{padding:.6rem 0;border-top:1px solid var(--line)}
+
+/* 거르기·장소 탭: 각진 창구 꼬리표 */
+.filters button,.ptabs button{background:var(--panel)}
+.ptabs button small{color:var(--accent2)}
+
+/* 인물 카드 */
+.pcard .ph{background:var(--panel2)}
+.pcard .role{color:var(--accent2)}
+.pcard .nm .tag{font-size:.76rem;color:var(--muted)}
+.pcard .lv{color:#d9837a;font-size:.9rem;margin-left:.3rem}
+.pm .pic img{background:var(--panel2)}
+.pm .ro{color:var(--accent2)}
+.pm .x{background:var(--panel2);color:var(--text)}
+dialog.pm::backdrop{background:rgba(8,8,10,.78)}
+
+/* 이용 안내 머리: 민원 서식 칸(이중 테) */
+.manual>header{align-self:start;border:1px solid rgba(147,189,182,.3);outline:1px solid rgba(147,189,182,.14);outline-offset:3px;border-radius:2px;padding:1rem 1.1rem 1.1rem;background:var(--panel)}
+.manual>header .n{color:var(--stamp);font-weight:600}
+.form{background:var(--paper);color:var(--paper-ink);border-color:transparent}
+.form h4{color:var(--paper-ink)}
+.form dt{color:#5d564a}
+.form dd{border-bottom:1px solid rgba(42,38,32,.25);color:#6b6455}
+
+/* 상태창 보기: 하단 기록 */
+.code{background:#0d0e10;color:#e4d6ae;border-color:rgba(216,173,78,.25)}
+.stat code{font-family:ui-monospace,"D2Coding",monospace;font-size:.84rem;color:var(--accent)}
+.stat h4{color:var(--text)}
+.ladder li{background:var(--panel2)}
+.ladder-arrow{color:var(--muted)}
+
+/* 입장: 반려 도장 자국 */
+.enter{position:relative;overflow:hidden;background:linear-gradient(var(--panel),var(--bg));border-color:rgba(147,189,182,.22)}
+.enter::after{content:"반려";position:absolute;right:6%;top:50%;transform:translateY(-50%) rotate(-12deg);font-family:var(--font-head);font-size:clamp(4rem,10vw,7rem);line-height:1;color:var(--stamp);opacity:.16;border:6px solid var(--stamp);padding:.1em .25em;border-radius:6px;pointer-events:none}
+.enter .wrap{position:relative;z-index:1}
+
+/* ── 입장 화면: 번호표 기계(공개준비 5.2). 스크립트가 켜질 때만 보인다 ── */
+#gate{display:none}
+html.gate-on #gate{display:grid}
+html.gate-on body{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:100;place-items:center;padding:24px;background:var(--bg-art),radial-gradient(ellipse at 50% 30%,#23252a,#111214 70%);text-align:center;transition:opacity .7s ease}
+#gate.out{opacity:0;pointer-events:none}
+#gate .hall{font-family:var(--font-label);font-size:.78rem;letter-spacing:.2em;color:var(--muted);margin:0 0 4.6rem}
+#gate .machine{position:relative;width:min(300px,82vw);margin:0 auto;padding:22px 22px 18px;background:linear-gradient(#3a3d42,#2a2c30);border:1px solid #4a4e54;border-radius:10px 10px 4px 4px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+#gate .machine::before{content:"";position:absolute;left:50%;top:-34px;width:2px;height:34px;background:#4a4e54}
+#gate .lamp{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:34px;height:30px;border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 45%,#ffe2a0,#d8ad4e 55%,#8a5f1c);box-shadow:0 0 28px 8px rgba(216,173,78,.35)}
+#gate .plate{font-family:var(--font-head);font-size:1.05rem;color:var(--paper);margin:0 0 .7rem;letter-spacing:.08em}
+#gate .led{background:#0a0606;border:2px solid #191414;border-radius:4px;padding:.4rem .6rem .3rem;margin:0 0 .4rem}
+#gate .led small{display:block;font-family:var(--font-label);font-size:.66rem;letter-spacing:.2em;color:#a2665c}
+#gate .led b{display:block;font-family:ui-monospace,"DotGothic16","D2Coding",monospace;font-weight:700;font-size:3rem;line-height:1.1;letter-spacing:.12em;color:#ff4b38;text-shadow:0 0 10px rgba(255,75,56,.7),0 0 2px #ff9a8a}
+#gate .slot{height:10px;margin:.9rem auto 0;width:70%;background:#0c0c0e;border-radius:3px;box-shadow:inset 0 2px 3px rgba(0,0,0,.8)}
+#gate .ticket{position:relative;width:62%;margin:0 auto;height:0;overflow:hidden;transition:height .9s cubic-bezier(.3,.7,.3,1)}
+#gate .ticket .paper{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--paper);color:var(--paper-ink);border-radius:0 0 3px 3px;box-shadow:0 6px 14px rgba(0,0,0,.45);padding:.7rem .6rem;font-size:.8rem;line-height:1.5;text-align:center}
+#gate .ticket .paper b{display:block;font-family:ui-monospace,"D2Coding",monospace;font-size:1.6rem;letter-spacing:.08em}
+#gate .ticket .paper .t{font-family:var(--font-head);font-size:.95rem}
+#gate.pulled .ticket{height:150px}
+#gate .stampmark{position:absolute;left:58%;top:52%;width:84px;height:84px;margin:0;display:grid;place-items:center;border:4px solid var(--stamp);border-radius:50%;color:var(--stamp);font-family:var(--font-head);font-size:1.55rem;opacity:0;transform:rotate(-14deg) scale(2.2)}
+#gate.stamped .stampmark{animation:stampin .38s ease-out forwards,bleed 1.4s .38s ease-out forwards}
+@keyframes stampin{to{opacity:.92;transform:rotate(-14deg) scale(1)}}
+@keyframes bleed{to{box-shadow:0 0 0 3px rgba(181,50,42,.25),0 0 18px 6px rgba(181,50,42,.28);filter:blur(.35px)}}
+#gate .pull{margin-top:1.4rem;min-height:52px;padding:0 1.8rem;border:0;border-radius:var(--btn-radius);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 #8a6a24}
+#gate .pull:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6a24}
+#gate .pull[disabled]{opacity:.5;cursor:default}
+#gate .hint{margin:1rem 0 0;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){
+  #gate,#gate .ticket{transition:none}
+  #gate.stamped .stampmark{animation:none;opacity:.92;transform:rotate(-14deg)}
+}
